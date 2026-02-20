@@ -20,15 +20,14 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     subscribers.add(update.effective_chat.id)
     await update.message.reply_text(
         "🚀 Momentum Screener Activated\n\n"
-        "Detects 3% move in 3 minutes.\n"
-        "Use /status to check bot health."
+        "Bot is running successfully.\n"
+        "Use /status to check health."
     )
 
 
 async def status(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
-        f"📊 SYSTEM STATUS\n\n"
-        f"Tracking: {len(TOP_COINS)} coins\n"
+        f"Tracking {len(TOP_COINS)} coins\n"
         f"Subscribers: {len(subscribers)}"
     )
 
@@ -47,7 +46,7 @@ async def scanner(context: ContextTypes.DEFAULT_TYPE):
                     for user in subscribers:
                         await context.bot.send_message(
                             chat_id=user,
-                            text=f"🔥 {symbol} crossed 100k\nPrice: {price}"
+                            text=f"{symbol} crossed 100k\nPrice: {price}"
                         )
 
         except Exception as e:
